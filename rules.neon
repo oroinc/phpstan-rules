@@ -45,14 +45,9 @@ parameters:
                     setParameters: true
                     setMaxResults: true
                     setFirstResult: true
-                    getAllAliases: true
-                    getRootAliases: true
-                    getRootAlias: true
-                    getRootEntities: true
                     getMaxResults: true
                     getFirstResult: true
                     getParameter: true
-                    getQuery: true
 
                 Doctrine\ORM\Mapping\ClassMetadata:
                     getSingleIdentifierFieldName: true
@@ -105,36 +100,37 @@ parameters:
                     pluralize: true
                     camelize: true
 
-                Doctrine\Common\Collections\ExpressionBuilder:
-                    notExists: [0]
-
                 Doctrine\DBAL\Platforms\AbstractPlatform:
                     getTruncateTableSQL: [0]
+
+                # Check field names only
+                Doctrine\Common\Collections\ExpressionBuilder:
+                    andX: true
+                    orX: true
+                    not: true
+                    eq: [0]
+                    neq: [0]
+                    lt: [0]
+                    lte: [0]
+                    gt: [0]
+                    gte: [0]
+                    in: [0]
+                    notIn: [0]
+                    isNull: [0]
+                    contains: [0]
+                    memberOf: [0]
+                    startsWith: [0]
+                    endsWith: [0]
 
             check_methods:
                 Doctrine\ORM\QueryBuilder:
                     __all__: true
-                    where: [0, 1]
-                    orWhere: [0, 1]
-                    andWhere: [0, 1]
-                    having: [0, 1]
-                    orHaving: [0, 1]
-                    andHaving: [0, 1]
-                    join: [0, 1, 3]
-                    leftJoin: [0, 1, 3]
-                    innerJoin: [0, 1, 3]
+                    join: [0, 1, 3, 4]
+                    leftJoin: [0, 1, 3, 4]
+                    innerJoin: [0, 1, 3, 4]
 
                 Doctrine\DBAL\Query\QueryBuilder:
                     __all__: true
-                    where: [0, 1]
-                    orWhere: [0, 1]
-                    andWhere: [0, 1]
-                    having: [0, 1]
-                    orHaving: [0, 1]
-                    andHaving: [0, 1]
-                    join: [0, 1, 3]
-                    leftJoin: [0, 1, 3]
-                    innerJoin: [0, 1, 3]
 
                 Doctrine\ORM\Query\Expr:
                     __all__: true
@@ -167,10 +163,6 @@ parameters:
                     add: true
                     addMultiple: true
 
-                Doctrine\ORM\Query\Expr\Coalesce:
-                    add: true
-                    addMultiple: true
-
                 Doctrine\DBAL\Query\Expression\ExpressionBuilder:
                     __all__: true
 
@@ -178,6 +170,15 @@ parameters:
                     fetchAssoc: [0]
                     fetchAssociative: [0]
                     fetchAllAssociative: [0]
+                    fetchAllNumeric: [0]
+                    fetchAllKeyValue: [0]
+                    fetchAllAssociativeIndexed: [0]
+                    fetchFirstColumn: [0]
+                    iterateNumeric: [0]
+                    iterateAssociative: [0]
+                    iterateKeyValue: [0]
+                    iterateAssociativeIndexed: [0]
+                    iterateColumn: [0]
                     fetchNumeric: [0]
                     fetchOne: [0]
                     fetchArray: [0]
@@ -219,3 +220,4 @@ parameters:
 
                 Symfony\Bridge\Doctrine\RegistryInterface:
                     getManagerForClass: true
+
